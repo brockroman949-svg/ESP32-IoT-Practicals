@@ -70,6 +70,21 @@ void setup() {
   server.begin();
   Serial.println("REST API Server Started!");
 }
+STEPS
+1. Connect HC-SR04 TRIG to GPIO 25.
+2. Connect HC-SR04 ECHO to GPIO 26.
+3. Connect VCC to 5V and GND to GND.
+4. Use a voltage divider on ECHO to protect the ESP32 GPIO.
+5. Install the ESP32 board package in Arduino IDE.
+6. Enter the Wi-Fi credentials.
+7. Upload the code to ESP32.
+8. Open Serial Monitor at 115200 baud.
+9. Note the IP address displayed by ESP32.
+10. Open the browser and enter the ESP32 IP address.
+11. Test the /api/distance endpoint.
+12. Test the /api/status endpoint.
+13. Verify the JSON response.
+Remember: server.handleClient() handles incoming HTTP requests.
 
 void loop() {
   server.handleClient();
