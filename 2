@@ -35,6 +35,18 @@ BLYNK_WRITE(V0) {
     Serial.println("Relay OFF");
   }
 }
+STEPS
+1. Create a Blynk template and device.
+2. Create a Datastream using Virtual Pin V0.
+3. Add a Button widget in the Blynk application and connect it to V0.
+4. Set the button mode to Switch.
+5. Connect the relay to GPIO 2 of ESP32.
+6. Enter the Blynk Template ID, Template Name, Auth Token, and Wi-Fi credentials.
+7. Install the Blynk library in Arduino IDE.
+8. Upload the code to ESP32.
+9. Open the Blynk application and press the button.
+10. Verify that the relay turns ON and OFF.
+Remember: In your code, LOW means relay ON and HIGH means relay OFF.
 
 void loop() {
   Blynk.run();
