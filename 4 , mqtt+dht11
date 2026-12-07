@@ -87,3 +87,15 @@ void loop() {
 
   delay(2000);
 }
+STEPS
+Connect DHT11 to GPIO 5, 3.3V, and GND.
+Install the DHT sensor and PubSubClient librarieS
+Enter the Wi-Fi credentials in the code
+Set the MQTT broker to broker.hivemq.com
+Configure the MQTT server using port 1883
+Connect ESP32 to Wi-Fi.
+Connect ESP32 to the MQTT broker.
+Subscribe to the topics TEMP2 and HUMIDITY
+Read temperature and humidity from DHT11.
+Publish temperature to TEMP2 and humidity to HUMIDITY.
+Verify the published values using an MQTT client.
