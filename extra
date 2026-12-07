@@ -1,0 +1,65 @@
+#include <WiFi.h>
+#include "ThingSpeak.h"
+
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
+
+unsigned long channelNumber = YOUR_CHANNEL_ID;
+const char* writeAPIKey = "YOUR_WRITE_API_KEY";
+
+#define trigPin 25
+#define echoPin 26
+
+WiFiClient client;
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("\nWiFi Connected!");
+
+  ThingSpeak.begin(client);
+}
+
+void loop() {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(ssid, password);
+    delay(5000);
+    return;
+  }
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH, 30000);
+  float distance = duration * 0.0343 / 2;
+
+  if (duration > 0 && distance >= 2 && distance <= 400) {
+    Serial.print("Distance: ");
+    Serial.print(distance);
+    Serial.println(" cm");
+
+    int status = ThingSpeak.writeField(
+      channelNumber, 4, distance, writeAPIKey
+    );
+
+    Serial.println(status == 200 ?
+      "Upload Successful" : "Upload Failed");
+  } else {
+    Serial.println("Invalid Distance!");
+  }
+
+  delay(15000);
+}
