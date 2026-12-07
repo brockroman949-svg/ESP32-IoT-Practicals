@@ -1,0 +1,76 @@
+#include <WiFi.h>
+#include <WebServer.h>
+
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
+
+#define TRIG_PIN 25
+#define ECHO_PIN 26
+
+WebServer server(80);
+
+float getDistance() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH, 30000);
+
+  if (duration == 0) return -1;
+
+  return duration * 0.0343 / 2;
+}
+
+void handleDistance() {
+  float d = getDistance();
+
+  String json = "{\"sensor\":\"ultrasonic\",\"status\":\"";
+  json += (d < 0) ? "No echo\",\"distance_cm\":null}" :
+          "OK\",\"distance_cm\":" + String(d, 2) + "}";
+
+  server.send(200, "application/json", json);
+}
+
+void handleStatus() {
+  float d = getDistance();
+
+  String json = "{\"device\":\"ESP32\",\"sensor_status\":\"";
+  json += (d < 0) ? "ERROR\",\"distance_cm\":null}" :
+          "OK\",\"distance_cm\":" + String(d, 2) + "}";
+
+  server.send(200, "application/json", json);
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("\nWiFi Connected!");
+  Serial.println(WiFi.localIP());
+
+  server.on("/", []() {
+    server.send(200, "text/plain",
+                "ESP32 REST API\n/api/distance\n/api/status");
+  });
+
+  server.on("/api/distance", handleDistance);
+  server.on("/api/status", handleStatus);
+
+  server.begin();
+  Serial.println("REST API Server Started!");
+}
+
+void loop() {
+  server.handleClient();
+}
