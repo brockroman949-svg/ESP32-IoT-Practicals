@@ -59,3 +59,16 @@ void loop() {
 
   client.loop();
 }
+STEPS
+1. Connect the relay module to GPIO 2 of ESP32.
+2. Install the PubSubClient library.
+3. Enter the Wi-Fi credentials.
+4. Set the MQTT broker to broker.hivemq.com.
+5. Set the MQTT topic to RELAY.
+6. Connect ESP32 to Wi-Fi.
+7. Connect ESP32 to the MQTT broker.
+8. Subscribe to the RELAY topic.
+9. Publish message 1 to turn the relay ON.
+10. Publish message 0 to turn the relay OFF.
+11. Verify the relay operation.
+Remember: Your original code uses HIGH for relay ON and LOW for relay OFF.
