@@ -63,3 +63,16 @@ void loop() {
 
   delay(15000);
 }
+STEPS
+Connect HC-SR04 TRIG to GPIO 25.
+Connect HC-SR04 ECHO to GPIO 26
+Connect VCC to 5V and GND to GND.
+Use a voltage divider on ECHO
+Create a ThingSpeak channel and enable Field 4 for Distance.
+Copy the Channel ID and Write API Key.
+Install the ThingSpeak library.
+Enter the Wi-Fi credentials and ThingSpeak details.
+Upload the code to ESP32.
+Open Serial Monitor at 115200 baud.
+Verify the distance readings in centimeters.
+Open ThingSpeak and verify that distance data is uploaded.
