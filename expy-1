@@ -64,3 +64,15 @@ void loop() {
 
   delay(20000);
 }
+Steps
+1. Connect the DHT11 sensor to ESP32.
+2. Connect VCC to 3.3V, GND to GND, and DATA to GPIO 5.
+3. Create a ThingSpeak channel with Field 1 as Temperature and Field 2 as Humidity.
+4. Copy the Channel ID and Write API Key.
+5. Install the DHT sensor and ThingSpeak libraries in Arduino IDE.
+6. Enter the Wi-Fi credentials and ThingSpeak details in the code.
+7. Select the ESP32 board and COM port.
+8. Upload the code and open Serial Monitor at 115200 baud.
+9. Check the temperature and humidity readings.
+10. Open ThingSpeak and verify that the data is uploaded.
+Remember: ThingSpeak.writeFields() uploads both temperature and humidity fields.
